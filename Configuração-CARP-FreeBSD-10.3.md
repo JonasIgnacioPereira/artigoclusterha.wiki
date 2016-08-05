@@ -1,0 +1,31 @@
+**Configuração CARP FreeBSD 10.3**
+
+**Configuração em ambos os servidores (master/backup):**
+
+**1.:** Primeiramente deveremos ativar o suporte em tempo de inicialização para CARP, adicionando uma entrada para o módulo do kernel carp.ko em /boot/loader.conf:
+
+carp_load=”YES”
+
+**2.:** Após ativarmos o suporte em tempo de inicialização deveremos carregar o módulo CARP:
+
+root@master:~ # kldload carp
+
+**3.:** Depois de inicializado o serviço carp.ko, confirmaremos se ele esta ativo através do comando kldstat:
+
+root@master:~ # kldstat
+
+**Configuração Servidor Master:**
+
+**4.:** Agora começaremos a configuração da interface de rede, onde iremos adicionar um ip virtual do qual será compartilhado com os dois servidores, para isso iremos editar o arquivo rc.conf, no servidor master faremos a seguinte configuração:
+
+root@master:~ # ee /etc/rc.conf ifconfig_em0_alias0=”vhid 1 pass testpass alias 192.168.0.105/24”
+
+Após salvar as alterações no arquivo rc.conf, reinicialize o computador através do comando reboot.
+
+**Configuração Servidor Backup:**
+
+**6.:** Realizado a configuração no servidor primário iremos efetuar a mesma configuração no servior de backup, editando o arquivo rc.conf:
+
+root@slave:~ # ee /etc/rc.conf ifconfig_em0_alias0=”vhid 1 advskew 100 pass testpass alias 192.168.0.105/24”
+
+Após salvar as alterações no arquivo rc.conf, reinicialize o computador através do comando reboot.

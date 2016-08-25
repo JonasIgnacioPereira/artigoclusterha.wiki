@@ -18,7 +18,8 @@ root@master:~ # kldstat
 
 **4.:** Agora começaremos a configuração da interface de rede, onde iremos adicionar um ip virtual do qual será compartilhado com os dois servidores, para isso iremos editar o arquivo rc.conf, no servidor master faremos a seguinte configuração:
 
-root@master:~ # ee /etc/rc.conf ifconfig_em0_alias0=”vhid 1 pass testpass alias 192.168.0.105/24”
+root@master:~ # ee /etc/rc.conf 
+ifconfig_em0_alias0=”vhid 1 pass testpass alias 192.168.0.105/24”
 
 Após salvar as alterações no arquivo rc.conf, reinicialize o computador através do comando reboot.
 
@@ -26,6 +27,7 @@ Após salvar as alterações no arquivo rc.conf, reinicialize o computador atrav
 
 **6.:** Realizado a configuração no servidor primário iremos efetuar a mesma configuração no servior de backup, editando o arquivo rc.conf:
 
-root@slave:~ # ee /etc/rc.conf ifconfig_em0_alias0=”vhid 1 advskew 100 pass testpass alias 192.168.0.105/24”
+root@slave:~ # ee /etc/rc.conf 
+ifconfig_em0_alias0=”vhid 1 advskew 100 pass testpass alias 192.168.0.105/24”
 
 Após salvar as alterações no arquivo rc.conf, reinicialize o computador através do comando reboot.

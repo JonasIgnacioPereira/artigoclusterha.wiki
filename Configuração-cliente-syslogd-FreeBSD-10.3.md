@@ -6,7 +6,7 @@ ee /etc/rc.conf
 
 syslogd_enable=”YES”
 
-**2 - Inicie o servidor do syslog:**
+**2 - Inicie o serviço do syslog:**
 
 service syslogd start
 
